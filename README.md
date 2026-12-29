@@ -2,17 +2,62 @@
 
 [Jguer/yay](https://github.com/Jguer/yay) komut düzeninden esinlenen bağımsız Rust uygulaması. Arch Linux ve türevleri için. Go veya kurulu bir yay gerektirmez. Lisans GPL-3.0-or-later.
 
-## Derleme ve kullanım
+## Arch Linux ve EndeavourOS üzerinde kurulum
 
-Rust 2024, Cargo, pacman (pacman-conf ve vercmp dahil), sudo, git, curl ve base-devel gerekir. Normal kullanıcı olarak çalıştırın.
+### 1. Gereken araçları kurun
+
+Aşağıdaki komut sistemi de günceller. Rust ve Cargo zaten kuruluysa (örneğin rustup ile) komuttan `rust` paketini çıkarın.
 
 ```sh
-cargo build --locked --release
-./target/release/yayrs -Ss yay-bin
-./target/release/yayrs -S --dry-run bash aur/yay-bin
+sudo pacman -Syu --needed base-devel git curl rust
 ```
 
-İsteğe bağlı kullanıcı kurulumu için `cargo install --locked --path .` çalıştırın ve `~/.cargo/bin` dizinini PATH içinde tutun.
+### 2. Kaynak kodu indirip derleyin
+
+Bu aşamadan itibaren normal kullanıcı hesabınızı kullanın.
+
+```sh
+git clone https://github.com/Padrosum/yayrs.git
+cd yayrs
+cargo build --release --locked
+```
+
+### 3. Komutu hesabınıza kurun
+
+```sh
+install -Dm755 target/release/yayrs "$HOME/.local/bin/yayrs"
+"$HOME/.local/bin/yayrs" --version
+```
+
+`yayrs --version` komutu bulunamıyorsa Bash veya Zsh için aşağıdaki satırı çalıştırın. Kalıcı olması için aynı satırı `~/.bashrc` veya `~/.zshrc` dosyanıza ekleyin.
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Fish kullanıyorsanız bir kez `fish_add_path ~/.local/bin` çalıştırın.
+
+### 4. Kurulumu sınayın
+
+Bu komutlar paket kurmaz. İlki arama yapar, ikincisi kurulum planını gösterir.
+
+```sh
+yayrs -Ss yay-bin
+yayrs -S --dry-run bash aur/yay-bin
+```
+
+**Dikkat** — Parametresiz `yayrs` sistem güncellemesi başlatır. Sadece güncellemeleri görmek için `yayrs -Qu` kullanın.
+
+### yayrs'ı güncelleme
+
+Klonladığınız `yayrs` dizininde çalıştırın.
+
+```sh
+git pull --ff-only
+cargo build --release --locked && install -Dm755 target/release/yayrs "$HOME/.local/bin/yayrs"
+```
+
+## Kullanım
 
 | Komut | İşlev |
 |---|---|
