@@ -1,0 +1,15 @@
+[package]
+name = "yayrs"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Arch Linux için Rust ile yazılmış pacman ve AUR yardımcısı"
+
+[dependencies]
+anyhow = "1"
+glob = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+[profile.release]
+strip = true

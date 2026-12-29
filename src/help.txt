@@ -1,0 +1,19 @@
+yayrs — Arch Linux paket yardımcısı
+  yayrs                   Depoları ve AUR paketlerini güncelle (-Syu)
+  yayrs sözcük            Ara ve numarayla seç
+  yayrs -Ss sözcük        Depolarda ve AUR'da ara
+  yayrs -Si paket         Bilgi göster
+  yayrs -S paket ...      Kur (aur/ad ile AUR'u zorla)
+  yayrs -Qu               Mevcut veritabanlarıyla güncellemeleri listele
+  yayrs -Sua              Yalnız AUR paketlerini güncelle
+  yayrs -G paket          AUR kaynaklarını indir (-Gp ile PKGBUILD yazdır)
+  yayrs -B[i] [dizin]     Yerel PKGBUILD derle (-Bi ile kur)
+  yayrs -Ps               Paket istatistikleri
+  yayrs -Yc               Yetimleri temizle (--dry-run ile listele)
+  yayrs -Sl/-Sg/-Sc/-Sw   Depo listele, gruplar, önbellek, indir
+  yayrs -Q/-R/-U/-D/-F/-T pacman işlemleri
+  yayrs -V                Sürüm
+  --aur / --repo          Kaynağı sınırla (-a / -N)
+  --dry-run               -S için plan, -Syu için güncelleme listesi
+  --needed --asdeps       Kurulum seçenekleri
+  --noconfirm             AUR kod incelemesi dahil onayları atlar!
